@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Files · SSL Gold Cup</title>
+<style>
+:root{--acc:#166534;--muted:#6b7280;--line:#e5e7eb;
+--gA1:#eef2ff;--gA2:#c7d2fe;--gA3:#3730a3;--gB1:#e0f2fe;--gB2:#bae6fd;--gB3:#075985;
+--gC1:#dcfce7;--gC2:#bbf7d0;--gC3:#166534;--gD1:#fff1e6;--gD2:#fed7aa;--gD3:#9a3412}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111827;background:#f8fafc}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 40px}
+.hero{background:linear-gradient(120deg,#14532d,var(--acc) 55%,#22c55e);border-radius:16px;padding:22px 28px;color:#fff}
+.hero h1{margin:0;font-size:26px}.hero p{margin:4px 0 0;font-size:13px;opacity:.85}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:14px;padding:14px 16px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.grps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grp .gt{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:5px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chip{font:inherit;font-weight:700;font-size:14px;padding:9px 6px;border-radius:9px;cursor:pointer;border:1px solid;transition:transform .1s}
+.chip:hover{transform:translateY(-1px)}
+.chip small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.chip.on{color:#fff!important}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#374151}.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gchip{font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid;cursor:pointer}.gchip b{display:block;font-size:15px}.gchip small{font-size:12px;opacity:.85}
+.fchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.fchip{font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #bbf7d0;background:#f0fdf4;color:#14532d;cursor:pointer}.fchip b{display:block;font-size:14px}.fchip small{font-size:12px;color:#6b7280}.fchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.fchip.on small{color:#dcfce7}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;font-size:13px;color:#374151}
+.opts input[type=search]{flex:1;min-width:180px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.sum{margin:16px 2px 4px;font-size:15px}.sum b{font-size:18px}
+.sum .hint{color:var(--muted);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#f0fdf4;border-left:4px solid var(--acc)}
+.ch h2{margin:0;font-size:16px}.ch .o{color:#9aa0a6;font-weight:400;font-size:.8em}
+.ch .cnt{font-size:12px;color:var(--muted)}
+.sub{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 16px 2px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid #f1f5f9;text-decoration:none;color:inherit}
+.row:hover{background:#f9fafb}
+.ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-size:11px;font-weight:800;color:#fff}
+.ic.v{background:#dc2626}.ic.i{background:#7c3aed}.ic.t{background:#64748b}.ic.o{background:#94a3b8}
+.fn{flex:1;min-width:0;font-size:13.5px;word-break:break-all}
+.fn small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tag.own{background:#111827;color:#fff}.tag.gen{background:#f1f5f9;color:#475569}
+.dsub{border-top:1px solid #f1f5f9}.dsub summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:600;font-size:14px}.dsub summary::-webkit-details-marker{display:none}.dsub summary::after{content:"\25B8";margin-left:8px;color:#9ca3af;transition:transform .15s}.dsub[open] summary::after{transform:rotate(90deg)}.dsub summary:hover{background:#f9fafb}.dsub summary .cnt{margin-left:auto;font-weight:400}.dsub .fo{font-size:16px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:16px}
+@media (max-width:700px){.gchips,.fchips{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:20px}.hero{padding:16px 18px}.grps{grid-template-columns:repeat(2,minmax(0,1fr))}.row{padding:8px 12px}.ch{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero"><h1 id="title">Team Files</h1><p>Browse by team, by group or by folder. Pick your team to see every file that features it — plus the shared footage from the races you sailed in.</p></header>
+  <section class="panel">
+    <div class="tabs" id="tabs"><button data-m="team" class="on">By team</button><button data-m="group">By group</button><button data-m="folder">By folder</button></div>
+    <div id="pick"></div>
+    <div class="opts">
+      <label id="lGroup"><input type="checkbox" id="optGroup" checked> Include group footage &amp; graphics</label>
+      <label id="lGen"><input type="checkbox" id="optGen"> Include general files (all teams)</label>
+      <input type="search" id="q" placeholder="Filter by file name…">
+    </div>
+  </section>
+  <div id="out"><div class="empty">Select a team above.</div></div>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let CFG,DATA,team=null;
+const T2G={};
+const ICON=m=>m.startsWith('video')?['v','VID']:m.startsWith('image')?['i','IMG']:m.startsWith('text')||m.includes('octet')?['t','TXT']:['o','FILE'];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmtDate(d){if(!d)return'';const t=new Date(d+':00Z');return t.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}
+let mode='team',grp=null,fold=null;
+function tagFor(f){
+  if(f.t.length)return f.t.map(t=>`<span class="tag" style="background:var(--g${T2G[t]}1);color:var(--g${T2G[t]}3)">${t}</span>`).join(' ');
+  if(f.g.length)return f.g.map(g=>`<span class="tag" style="background:var(--g${g}1);color:var(--g${g}3)">Group ${g}</span>`).join(' ');
+  return '<span class="tag gen">All teams</span>';
+}
+function drawPicker(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  $('#lGroup').style.display=mode==='team'?'':'none';$('#lGen').style.display=mode==='folder'?'none':'';
+  let h='';
+  if(mode==='team'){
+    h='<p class="lbl">Choose a team</p><div class="grps">'+Object.entries(CFG.groups).map(([g,ts])=>`<div class="grp"><div class="gt" style="color:var(--g${g}3)">GROUP ${g}</div><div class="chips">${
+      ts.slice().sort().map(t=>{const on=t===team;return `<button class="chip${on?' on':''}" data-t="${t}" style="background:var(--g${g}${on?3:1});border-color:var(--g${g}2);color:var(--g${g}3)">${t}<small>${CFG.names[t]||''}</small></button>`}).join('')}</div></div>`).join('')+'</div>';
+  }else if(mode==='group'){
+    h='<p class="lbl">Choose a group</p><div class="gchips">'+Object.entries(CFG.groups).map(([g,ts])=>{const on=g===grp;return `<button class="gchip" data-g="${g}" style="background:var(--g${g}${on?3:1});border-color:var(--g${g}2);color:${on?'#fff':`var(--g${g}3)`}"><b>Group ${g}</b><small>${ts.slice().sort().join(' · ')}</small></button>`}).join('')+'</div>';
+  }else{
+    h='<p class="lbl">Choose a folder</p><div class="fchips">'+CFG.folders.map((f,i)=>{const n=DATA.files.filter(x=>x.c===f.label).length;return `<button class="fchip${fold===i?' on':''}" data-f="${i}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · ${n} files</small></button>`}).join('')+'</div>';
+  }
+  $('#pick').innerHTML=h;
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{team=b.dataset.t;go()});
+  document.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{grp=b.dataset.g;go()});
+  document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{fold=+b.dataset.f;go()});
+}
+function go(){const k=mode==='team'?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):'';history.replaceState(null,'','#'+(k||mode));drawPicker();render()}
+function section(fo,fs,tagFn){
+  fs.sort((a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n));
+  const subs=[...new Set(fs.map(f=>f.s||''))].sort().reverse();
+  let html=`<section class="card"><div class="ch"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="cnt">${fs.length} files</span></div>`;
+  const fold=mode==='folder';
+  for(const s of subs){
+    const items=fs.filter(x=>(x.s||'')===s);
+    const rows=items.map(f=>{const [ic,lab]=ICON(f.m);
+      return `<a class="row" href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener"><span class="ic ${ic}">${lab}</span><span class="fn">${esc(f.n)}<small>${fmtDate(f.d)}</small></span><span>${tagFn(f)}</span></a>`}).join('');
+    const name=esc(s.replace(/_/g,' ')||'Main folder');
+    if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span></summary>${rows}</details>`;
+    else{if(subs.length>1||s)html+=`<div class="sub">${name}</div>`;html+=rows}
+  }
+  return html+'</section>';
+}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),incGen=$('#optGen').checked,qf=f=>!q||f.n.toLowerCase().includes(q);
+  let hits=[],head='';
+  if(mode==='team'){
+    if(!team){$('#out').innerHTML='<div class="empty">Select a team above.</div>';return}
+    const g=T2G[team],incG=$('#optGroup').checked;
+    hits=DATA.files.filter(f=>f.t.includes(team)||(incG&&f.g.includes(g)&&!f.t.length)||(incGen&&!f.t.length&&!f.g.length)).filter(qf);
+    const own=hits.filter(f=>f.t.includes(team)).length,gr=hits.filter(f=>!f.t.length&&f.g.length).length;
+    head=`<b>${team}</b> · ${esc(CFG.names[team]||'')} · Group ${g} — <b>${hits.length}</b> files <span class="hint">(${own} with ${team} in the name, ${gr} from Group ${g}${incGen?', plus general files':''})</span>`;
+  }else if(mode==='group'){
+    if(!grp){$('#out').innerHTML='<div class="empty">Select a group above.</div>';return}
+    const ts=CFG.groups[grp];
+    hits=DATA.files.filter(f=>f.g.includes(grp)||f.t.some(t=>ts.includes(t))||(incGen&&!f.t.length&&!f.g.length)).filter(qf);
+    head=`<b>Group ${grp}</b> · ${ts.slice().sort().join(', ')} — <b>${hits.length}</b> files`;
+  }else{
+    if(fold===null){$('#out').innerHTML='<div class="empty">Select a folder above.</div>';return}
+    const fo=CFG.folders[fold];hits=DATA.files.filter(f=>f.c===fo.label).filter(qf);
+    head=`<b>${esc(fo.label)}</b> <span class="hint">(${esc(fo.orig)})</span> — <b>${hits.length}</b> files`;
+  }
+  let html=`<p class="sum">${head}</p>`;
+  if(!hits.length)html+='<div class="empty">No files yet for this selection.</div>';
+  const own=f=>mode==='team'&&f.t.includes(team)?`<span class="tag own">${team}</span>`:tagFor(f);
+  for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own)}
+  $('#out').innerHTML=html;
+}
+fetch('config.json').then(r=>r.json()).then(c=>{
+  const live=c.dataUrl?fetch(c.dataUrl).then(r=>{if(!r.ok)throw r.status;return r.json()}):Promise.reject('no live url');
+  return live.catch(()=>fetch('data/index.json?'+Date.now()).then(r=>r.json())).then(d=>[c,d]);
+}).then(([c,d])=>{
+  CFG=c;DATA=d;$('#title').textContent=c.title;
+  for(const [g,ts] of Object.entries(c.groups))ts.forEach(t=>T2G[t]=g);
+  $('#foot').textContent='File list updated '+fmtDate(d.updated.replace('Z',''))+' (Rio time) · live from Google Drive';
+  const h=location.hash.slice(1);
+  if(T2G[h.toUpperCase()]){mode='team';team=h.toUpperCase()}
+  else if(/^group-[a-d]$/i.test(h)){mode='group';grp=h.slice(-1).toUpperCase()}
+  else if(/^folder-\d+$/.test(h)&&CFG.folders[+h.split('-')[1]-1]){mode='folder';fold=+h.split('-')[1]-1}
+  else if(['group','folder'].includes(h))mode=h;
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()});
+  drawPicker();render();
+  ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
+}).catch(e=>{$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
+</script>
+</body>
+</html>
