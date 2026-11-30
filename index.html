@@ -140,7 +140,7 @@ function render(){
 let SRC='live';
 fetch('config.json').then(r=>r.json()).then(c=>{
   const live=c.dataUrl?fetch(c.dataUrl).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{if(!d||!Array.isArray(d.files))throw 'bad';try{localStorage.setItem('tf_cache',JSON.stringify(d))}catch(e){}return d}):Promise.reject('no live url');
-  return live.catch(()=>{SRC='saved';let d=null;try{d=JSON.parse(localStorage.getItem('tf_cache'))}catch(e){}if(d&&Array.isArray(d.files))return d;SRC='static';return fetch('data/index.json?'+Date.now()).then(r=>r.json())}).then(d=>[c,d]);
+  return live.catch(()=>{SRC='saved';let d=null;try{d=JSON.parse(localStorage.getItem('tf_cache'))}catch(e){}if(d&&Array.isArray(d.files))return d;SRC='static';return fetch('data/index.b64?'+Date.now()).then(r=>r.text()).then(t=>new Response(new Blob([Uint8Array.from(atob(t.trim()),ch=>ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json())}).then(d=>[c,d]);
 }).then(([c,d])=>{
   CFG=c;DATA=d;$('#title').textContent=c.title;
   for(const [g,ts] of Object.entries(c.groups))ts.forEach(t=>T2G[t]=g);
