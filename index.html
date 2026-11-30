@@ -71,6 +71,9 @@ const ICON=m=>m.startsWith('video')?['v','VID']:m.startsWith('image')?['i','IMG'
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function fmtDate(d){if(!d)return'';const t=new Date(d+':00Z');return t.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}
 let mode='team',grp=null,fold=null;
+const VID=(()=>{try{let v=localStorage.getItem('tf_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('tf_vid',v)}return v}catch(e){return 'anon'}})();
+function track(ev,o){try{if(!CFG||!CFG.dataUrl)return;const b=JSON.stringify(Object.assign({ev,v:VID,mode},o||{}));if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.dataUrl,new Blob([b],{type:'text/plain'}))))fetch(CFG.dataUrl,{method:'POST',body:b,mode:'no-cors',keepalive:true})}catch(e){}}
+function curKey(){return mode==='team'?team:mode==='group'?(grp?'Group '+grp:''):(fold!==null?CFG.folders[fold].label:'')}
 function tagFor(f){
   if(f.t.length)return f.t.map(t=>`<span class="tag" style="background:var(--g${T2G[t]}1);color:var(--g${T2G[t]}3)">${t}</span>`).join(' ');
   if(f.g.length)return f.g.map(g=>`<span class="tag" style="background:var(--g${g}1);color:var(--g${g}3)">Group ${g}</span>`).join(' ');
@@ -89,9 +92,9 @@ function drawPicker(){
     h='<p class="lbl">Choose a folder</p><div class="fchips">'+CFG.folders.map((f,i)=>{const n=DATA.files.filter(x=>x.c===f.label).length;return `<button class="fchip${fold===i?' on':''}" data-f="${i}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · ${n} files</small></button>`}).join('')+'</div>';
   }
   $('#pick').innerHTML=h;
-  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{team=b.dataset.t;go()});
-  document.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{grp=b.dataset.g;go()});
-  document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{fold=+b.dataset.f;go()});
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{team=b.dataset.t;go();track('team',{key:team})});
+  document.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{grp=b.dataset.g;go();track('group',{key:'Group '+grp})});
+  document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{fold=+b.dataset.f;go();track('folder',{key:CFG.folders[fold].label})});
 }
 function go(){const k=mode==='team'?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):'';history.replaceState(null,'','#'+(k||mode));drawPicker();render()}
 function section(fo,fs,tagFn){
@@ -102,7 +105,7 @@ function section(fo,fs,tagFn){
   for(const s of subs){
     const items=fs.filter(x=>(x.s||'')===s);
     const rows=items.map(f=>{const [ic,lab]=ICON(f.m);
-      return `<a class="row" href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener"><span class="ic ${ic}">${lab}</span><span class="fn">${esc(f.n)}<small>${fmtDate(f.d)}</small></span><span>${tagFn(f)}</span></a>`}).join('');
+      return `<a class="row" data-fid="${esc(f.id)}" data-fn="${esc(f.n)}" data-fc="${esc(f.c)}" href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener"><span class="ic ${ic}">${lab}</span><span class="fn">${esc(f.n)}<small>${fmtDate(f.d)}</small></span><span>${tagFn(f)}</span></a>`}).join('');
     const name=esc(s.replace(/_/g,' ')||'Main folder');
     if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span></summary>${rows}</details>`;
     else{if(subs.length>1||s)html+=`<div class="sub">${name}</div>`;html+=rows}
@@ -134,13 +137,14 @@ function render(){
   for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own)}
   $('#out').innerHTML=html;
 }
+let SRC='live';
 fetch('config.json').then(r=>r.json()).then(c=>{
-  const live=c.dataUrl?fetch(c.dataUrl).then(r=>{if(!r.ok)throw r.status;return r.json()}):Promise.reject('no live url');
-  return live.catch(()=>fetch('data/index.json?'+Date.now()).then(r=>r.json())).then(d=>[c,d]);
+  const live=c.dataUrl?fetch(c.dataUrl).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{if(!d||!Array.isArray(d.files))throw 'bad';try{localStorage.setItem('tf_cache',JSON.stringify(d))}catch(e){}return d}):Promise.reject('no live url');
+  return live.catch(()=>{SRC='saved';let d=null;try{d=JSON.parse(localStorage.getItem('tf_cache'))}catch(e){}if(d&&Array.isArray(d.files))return d;SRC='static';return fetch('data/index.json?'+Date.now()).then(r=>r.json())}).then(d=>[c,d]);
 }).then(([c,d])=>{
   CFG=c;DATA=d;$('#title').textContent=c.title;
   for(const [g,ts] of Object.entries(c.groups))ts.forEach(t=>T2G[t]=g);
-  $('#foot').textContent='File list updated '+fmtDate(d.updated.replace('Z',''))+' (Rio time) · live from Google Drive';
+  $('#foot').textContent='File list updated '+fmtDate(d.updated.replace('Z',''))+' (Rio time) · '+(SRC==='live'?'live from Google Drive':SRC==='saved'?'saved copy (live list temporarily unavailable)':'static copy (live list temporarily unavailable)');
   const h=location.hash.slice(1);
   if(T2G[h.toUpperCase()]){mode='team';team=h.toUpperCase()}
   else if(/^group-[a-d]$/i.test(h)){mode='group';grp=h.slice(-1).toUpperCase()}
@@ -148,6 +152,8 @@ fetch('config.json').then(r=>r.json()).then(c=>{
   else if(['group','folder'].includes(h))mode=h;
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()});
   drawPicker();render();
+  track('view',{key:location.hash.slice(1)||'home'});
+  $('#out').addEventListener('click',e=>{const a=e.target.closest('a.row');if(a)track('file',{key:curKey(),file:a.dataset.fn,cat:a.dataset.fc,fid:a.dataset.fid})});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
 </script>
