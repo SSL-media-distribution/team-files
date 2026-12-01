@@ -110,5 +110,11 @@
    "label": "Athlete Portraits",
    "orig": "0.Athletes"
   }
+ ],
+ "defaultMode": "group",
+ "tabs": [
+  "group",
+  "team",
+  "folder"
  ]
 }
