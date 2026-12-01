@@ -149,6 +149,8 @@ fetch(PG?'pages/'+PG+'.json':'config.json').then(r=>{if(!r.ok)throw 'page';retur
   if(c.sub)$('#subt').textContent=c.sub;
   if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
   if(c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('');
+  if(c.tabs){const t=$('#tabs');c.tabs.forEach(m=>{const b=t.querySelector('[data-m="'+m+'"]');if(b)t.appendChild(b)})}
+  if(c.defaultMode)mode=c.defaultMode;
   if(NOGRP()){mode='folder';document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.m!=='folder')b.style.display='none'})}
   for(const [g,ts] of Object.entries(c.groups))ts.forEach(t=>T2G[t]=g);
   $('#foot').textContent='File list updated '+fmtDate(d.updated.replace('Z',''))+' (Rio time) · '+(SRC==='live'?'live from Google Drive':SRC==='saved'?'saved copy (live list temporarily unavailable)':'static copy (live list temporarily unavailable)');
