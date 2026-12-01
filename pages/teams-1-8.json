@@ -21,8 +21,50 @@
    "p": "teams-1-8"
   }
  ],
- "groups": {},
- "names": {},
+ "groups": {
+  "A": [
+   "ECU",
+   "NZL",
+   "POR",
+   "SUI"
+  ],
+  "B": [
+   "BRA",
+   "MAS",
+   "POL",
+   "UKR"
+  ],
+  "C": [
+   "CAN",
+   "HUN",
+   "LTU",
+   "SWE"
+  ],
+  "D": [
+   "ARG",
+   "FRA",
+   "THA",
+   "URU"
+  ]
+ },
+ "names": {
+  "ARG": "Argentina",
+  "BRA": "Brazil",
+  "CAN": "Canada",
+  "ECU": "Ecuador",
+  "FRA": "France",
+  "HUN": "Hungary",
+  "LTU": "Lithuania",
+  "MAS": "Malaysia",
+  "NZL": "New Zealand",
+  "POL": "Poland",
+  "POR": "Portugal",
+  "SUI": "Switzerland",
+  "SWE": "Sweden",
+  "THA": "Thailand",
+  "UKR": "Ukraine",
+  "URU": "Uruguay"
+ },
  "folders": [
   {
    "id": "1dZcWYmVyUSNLjw1_atE0HhuoPxcSzh7n",
@@ -43,6 +85,12 @@
    "id": "1YsMg1J3v0Y4N3NFloZhYdQ7IefU2sAk_",
    "label": "Social Media Clips",
    "orig": "06.Socials"
+  },
+  {
+   "id": "10gj0SK6v_fzmAJrERYy_4j8TlfgP-HyY",
+   "label": "Athlete Portraits",
+   "orig": "1.Portrait"
   }
- ]
+ ],
+ "portraits": "10gj0SK6v_fzmAJrERYy_4j8TlfgP-HyY"
 }
