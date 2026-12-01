@@ -45,6 +45,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .dsub{border-top:1px solid #f1f5f9}.dsub summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:600;font-size:14px}.dsub summary::-webkit-details-marker{display:none}.dsub summary::after{content:"\25B8";margin-left:8px;color:#9ca3af;transition:transform .15s}.dsub[open] summary::after{transform:rotate(90deg)}.dsub summary:hover{background:#f9fafb}.dsub summary .cnt{margin-left:auto;font-weight:400}.dsub .fo{font-size:16px}
 .nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.nav a{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none}.nav a.on{background:#fff;color:var(--acc)}.nav a:hover{background:rgba(255,255,255,.3)}.nav a.on:hover{background:#fff}.note{font-size:13px;color:var(--muted);margin:0 0 4px}
 .pbody{padding:4px 16px 14px}.pg{margin-top:8px}.pg .gt{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:5px}.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ptile{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#f3f4f7;font-weight:600;font-size:14px;text-decoration:none;color:#111827}.ptile:hover{filter:brightness(.95)}.ptile.off{opacity:.4;cursor:default}.pop{font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);text-decoration:none;color:#111827}
+.card.closed .cb{display:none}.ch.tg{cursor:pointer;user-select:none}.ch.tg:hover{filter:brightness(.97)}.ch.tg h2::before{content:"\25BE";display:inline-block;margin-right:8px;color:#9ca3af;transition:transform .15s}.card.closed .ch.tg h2::before{transform:rotate(-90deg)}.free{margin:16px 2px 0;padding:12px 16px;border-radius:12px;background:#f1f5f9;color:#4b5563;font-size:13px;line-height:1.5}.free b{color:#111827}
 .empty{padding:40px 16px;text-align:center;color:var(--muted)}
 .foot{text-align:center;font-size:11px;color:var(--muted);margin-top:16px}
 @media (max-width:700px){.gchips,.fchips{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:20px}.hero{padding:16px 18px}.grps{grid-template-columns:repeat(2,minmax(0,1fr))}.row{padding:8px 12px}.ch{padding:10px 12px}}
@@ -64,6 +65,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   </section>
   <div id="out"><div class="empty">Select a team above.</div></div>
   <div id="por"></div>
+  <p class="free"><b>Free to use.</b> All materials on this page may be used free of charge by media, teams and partners to promote the teams and the SSL Gold Cup Rio 2026. Please credit: <i>© SSL Gold Cup</i>.</p>
   <p class="foot" id="foot"></p>
 </div>
 <script>
@@ -76,6 +78,7 @@ function fmtDate(d){if(!d)return'';const t=new Date(d+':00Z');return t.toLocaleS
 let mode='team',grp=null,fold=null;
 const PG=(new URLSearchParams(location.search).get('p')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
 const PGID=PG||'teams-1-16',NOGRP=()=>!Object.keys(CFG.groups||{}).length;
+const CLOSED=new Set((()=>{try{return JSON.parse(localStorage.getItem('tf_closed_'+PGID))||[]}catch(e){return []}})());
 const VID=(()=>{try{let v=localStorage.getItem('tf_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('tf_vid',v)}return v}catch(e){return 'anon'}})();
 function track(ev,o){try{if(!CFG||!CFG.dataUrl)return;const b=JSON.stringify(Object.assign({ev,v:VID,mode,pg:PGID},o||{}));if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.dataUrl,new Blob([b],{type:'text/plain'}))))fetch(CFG.dataUrl,{method:'POST',body:b,mode:'no-cors',keepalive:true})}catch(e){}}
 function curKey(){return mode==='team'?team:mode==='group'?(grp?'Group '+grp:''):(fold!==null?CFG.folders[fold].label:'')}
@@ -101,11 +104,11 @@ function drawPicker(){
   document.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{grp=b.dataset.g;go();track('group',{key:'Group '+grp})});
   document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{fold=+b.dataset.f;go();track('folder',{key:CFG.folders[fold].label})});
 }
-function go(){const k=mode==='team'?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):'';history.replaceState(null,'','#'+(k||mode));drawPicker();render()}
+function go(){const k=mode==='team'?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):'';history.replaceState(null,'','#'+(k||mode));try{localStorage.setItem('tf_last_'+PGID,k||mode)}catch(e){}drawPicker();render()}
 function section(fo,fs,tagFn){
   fs.sort((a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n));
   const subs=[...new Set(fs.map(f=>f.s||''))].sort().reverse();
-  let html=`<section class="card"><div class="ch"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="cnt">${fs.length} files</span></div>`;
+  let html=`<section class="card${CLOSED.has(fo.label)?' closed':''}" data-l="${esc(fo.label)}"><div class="ch tg" title="Click to show / hide"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="cnt">${fs.length} files</span></div><div class="cb">`;
   const fold=mode==='folder';
   for(const s of subs){
     const items=fs.filter(x=>(x.s||'')===s);
@@ -115,7 +118,7 @@ function section(fo,fs,tagFn){
     if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span></summary>${rows}</details>`;
     else{if(subs.length>1||s)html+=`<div class="sub">${name}</div>`;html+=rows}
   }
-  return html+'</section>';
+  return html+'</div></section>';
 }
 function render(){
   const q=$('#q').value.trim().toLowerCase(),incGen=$('#optGen').checked,qf=f=>!q||f.n.toLowerCase().includes(q);
@@ -169,17 +172,19 @@ fetch(PG?'pages/'+PG+'.json':'config.json').then(r=>{if(!r.ok)throw 'page';retur
   if(NOGRP()){mode='folder';document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.m!=='folder')b.style.display='none'})}
   for(const [g,ts] of Object.entries(c.groups))ts.forEach(t=>T2G[t]=g);
   $('#foot').textContent='File list updated '+fmtDate(d.updated.replace('Z',''))+' (Rio time) · '+(SRC==='live'?'live from Google Drive':SRC==='saved'?'saved copy (live list temporarily unavailable)':'static copy (live list temporarily unavailable)');
-  const h=location.hash.slice(1);
+  const h=location.hash.slice(1)||(()=>{try{return localStorage.getItem('tf_last_'+PGID)||''}catch(e){return ''}})();
   if(T2G[h.toUpperCase()]){mode='team';team=h.toUpperCase()}
   else if(/^group-[a-d]$/i.test(h)){mode='group';grp=h.slice(-1).toUpperCase()}
   else if(/^folder-\d+$/.test(h)&&CFG.folders[+h.split('-')[1]-1]){mode='folder';fold=+h.split('-')[1]-1}
   else if(['group','folder'].includes(h))mode=h;
   if(NOGRP())mode='folder';
+  {const k=mode==='team'&&team?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):mode;try{localStorage.setItem('tf_last_'+PGID,k)}catch(e){}if(k!==mode)history.replaceState(null,'','#'+k)}
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()});
   drawPicker();render();drawPortraits();
   $('#por').addEventListener('click',e=>{const a=e.target.closest('a.ptile');if(a)track('folder',{key:'portraits',cat:'Athlete Portraits',file:a.dataset.t})});
   track('view',{key:location.hash.slice(1)||'home'});
   $('#out').addEventListener('click',e=>{const a=e.target.closest('a.row');if(a)track('file',{key:curKey(),file:a.dataset.fn,cat:a.dataset.fc,fid:a.dataset.fid})});
+  $('#out').addEventListener('click',e=>{const t=e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');sc.classList.contains('closed')?CLOSED.add(l):CLOSED.delete(l);try{localStorage.setItem('tf_closed_'+PGID,JSON.stringify([...CLOSED]))}catch(e){}});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
 </script>
