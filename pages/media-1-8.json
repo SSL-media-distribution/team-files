@@ -1,0 +1,72 @@
+{
+ "page": "media-1-8",
+ "dataUrl": "https://script.google.com/macros/s/AKfycbyYspzMrDhZRSarwl1830tvASzz6psAD1aceSIHrrKJy0-NIw-pHICEKO_gtNtjFJuKnA/exec",
+ "title": "Media · Gold Cup 1/8",
+ "sub": "Official SSL Gold Cup video, graphics and athlete portraits. Browse by team, by group or by folder.",
+ "theme": {
+  "h1": "#4a2104",
+  "acc": "#c2410c",
+  "h3": "#f97316",
+  "t1": "#fff7ed",
+  "t2": "#fed7aa",
+  "t3": "#7c2d12"
+ },
+ "nav": [
+  {
+   "label": "1/32",
+   "p": "media-1-32"
+  },
+  {
+   "label": "1/16",
+   "p": "media-1-16"
+  },
+  {
+   "label": "1/8",
+   "p": "media-1-8"
+  }
+ ],
+ "groups": {},
+ "names": {},
+ "folders": [
+  {
+   "id": "1dZcWYmVyUSNLjw1_atE0HhuoPxcSzh7n",
+   "label": "Interviews",
+   "orig": "01.ITVs"
+  },
+  {
+   "id": "1NX0Zl0jcQ3eh4QKfuZK8hNR06kxvvx1z",
+   "label": "Highlights",
+   "orig": "02.HighLights"
+  },
+  {
+   "id": "1Dza1f4RDB7fd3J20CY1mwT-yNSqeG8aD",
+   "label": "Rough Cuts",
+   "orig": "03.RoughCuts"
+  },
+  {
+   "id": "1vlSl301Mr1WCka3minUgFvjeTvKbyhLq",
+   "label": "Broadcast Footage – Selects",
+   "orig": "04.Selects"
+  },
+  {
+   "id": "1lPpWfoKeXFUntnmpusbmIxk0MqUKLZeY",
+   "label": "News Package",
+   "orig": "05.VNR"
+  },
+  {
+   "id": "1DTBuq_zN-b9m297yhWb8ZBuYE8yGnEUV",
+   "label": "Results & Graphics",
+   "orig": "09.Results and graphics"
+  },
+  {
+   "id": "1YsMg1J3v0Y4N3NFloZhYdQ7IefU2sAk_",
+   "label": "Social Media Clips",
+   "orig": "06.Socials"
+  },
+  {
+   "id": "1cfE65GpHYWJ__1wAzFBUadR0wmX5ZL0J",
+   "label": "Athlete Portraits",
+   "orig": "0.Athletes"
+  }
+ ]
+}
