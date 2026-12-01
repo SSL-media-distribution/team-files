@@ -25,8 +25,50 @@
    "p": "media-1-8"
   }
  ],
- "groups": {},
- "names": {},
+ "groups": {
+  "A": [
+   "ECU",
+   "NZL",
+   "POR",
+   "SUI"
+  ],
+  "B": [
+   "BRA",
+   "MAS",
+   "POL",
+   "UKR"
+  ],
+  "C": [
+   "CAN",
+   "HUN",
+   "LTU",
+   "SWE"
+  ],
+  "D": [
+   "ARG",
+   "FRA",
+   "THA",
+   "URU"
+  ]
+ },
+ "names": {
+  "ARG": "Argentina",
+  "BRA": "Brazil",
+  "CAN": "Canada",
+  "ECU": "Ecuador",
+  "FRA": "France",
+  "HUN": "Hungary",
+  "LTU": "Lithuania",
+  "MAS": "Malaysia",
+  "NZL": "New Zealand",
+  "POL": "Poland",
+  "POR": "Portugal",
+  "SUI": "Switzerland",
+  "SWE": "Sweden",
+  "THA": "Thailand",
+  "UKR": "Ukraine",
+  "URU": "Uruguay"
+ },
  "folders": [
   {
    "id": "1dZcWYmVyUSNLjw1_atE0HhuoPxcSzh7n",
@@ -74,5 +116,6 @@
   "group",
   "team",
   "folder"
- ]
+ ],
+ "portraits": "1cfE65GpHYWJ__1wAzFBUadR0wmX5ZL0J"
 }
