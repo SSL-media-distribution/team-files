@@ -140,11 +140,17 @@ function render(){
   for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own)}
   $('#out').innerHTML=html;
 }
+function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
+function folderFallback(c){CFG=c;applyHead(c);document.querySelector('.panel').style.display='none';
+  $('#out').innerHTML='<p class="sum"><b>Folders</b> <span class="hint">— the file list is temporarily unavailable, open the folders directly in Google Drive</span></p><div class="fchips" style="margin-top:10px">'+c.folders.map(f=>`<a class="fchip" style="text-decoration:none" target="_blank" rel="noopener" data-fid="${esc(f.id)}" href="https://drive.google.com/drive/folders/${encodeURIComponent(f.id)}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · open in Google Drive ↗</small></a>`).join('')+'</div>';
+  $('#foot').textContent='Basic view · live file list temporarily unavailable';
+  track('view',{key:'fallback'});$('#out').addEventListener('click',e=>{const a=e.target.closest('a.fchip');if(a)track('folder',{key:'fallback',cat:a.querySelector('b').textContent,fid:a.dataset.fid})})}
 let SRC='live';
 fetch(PG?'pages/'+PG+'.json':'config.json').then(r=>{if(!r.ok)throw 'page';return r.json()}).then(c=>{
   const live=c.dataUrl?fetch(c.dataUrl+(PG?'?p='+PG:'')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{if(!d||!Array.isArray(d.files))throw 'bad';try{localStorage.setItem('tf_cache_'+PGID,JSON.stringify(d))}catch(e){}return d}):Promise.reject('no live url');
-  return live.catch(()=>{SRC='saved';let d=null;try{d=JSON.parse(localStorage.getItem('tf_cache_'+PGID))}catch(e){}if(d&&Array.isArray(d.files))return d;SRC='static';return fetch('data/'+(PG?PG:'index')+'.b64?'+Date.now()).then(r=>r.text()).then(t=>new Response(new Blob([Uint8Array.from(atob(t.trim()),ch=>ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json())}).then(d=>[c,d]);
+  return live.catch(()=>{SRC='saved';let d=null;try{d=JSON.parse(localStorage.getItem('tf_cache_'+PGID))}catch(e){}if(d&&Array.isArray(d.files))return d;SRC='static';return fetch('data/'+(PG?PG:'index')+'.b64?'+Date.now()).then(r=>r.text()).then(t=>new Response(new Blob([Uint8Array.from(atob(t.trim()),ch=>ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()).then(d=>{if(!d||!Array.isArray(d.files))throw 'bad';return d}).catch(()=>null)}).then(d=>[c,d]);
 }).then(([c,d])=>{
+  if(!d){folderFallback(c);return}
   CFG=c;DATA=d;$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';
   if(c.sub)$('#subt').textContent=c.sub;
   if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
