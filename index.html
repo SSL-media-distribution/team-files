@@ -140,7 +140,7 @@ function render(){
   for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own)}
   $('#out').innerHTML=html;
 }
-function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
+function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.showNav&&c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
 function folderFallback(c){CFG=c;applyHead(c);document.querySelector('.panel').style.display='none';
   $('#out').innerHTML='<p class="sum"><b>Folders</b> <span class="hint">— the file list is temporarily unavailable, open the folders directly in Google Drive</span></p><div class="fchips" style="margin-top:10px">'+c.folders.map(f=>`<a class="fchip" style="text-decoration:none" target="_blank" rel="noopener" data-fid="${esc(f.id)}" href="https://drive.google.com/drive/folders/${encodeURIComponent(f.id)}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · open in Google Drive ↗</small></a>`).join('')+'</div>';
   $('#foot').textContent='Basic view · live file list temporarily unavailable';
@@ -154,7 +154,7 @@ fetch(PG?'pages/'+PG+'.json':'config.json').then(r=>{if(!r.ok)throw 'page';retur
   CFG=c;DATA=d;$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';
   if(c.sub)$('#subt').textContent=c.sub;
   if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
-  if(c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('');
+  if(c.showNav&&c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('');
   if(c.tabs){const t=$('#tabs');c.tabs.forEach(m=>{const b=t.querySelector('[data-m="'+m+'"]');if(b)t.appendChild(b)})}
   if(c.defaultMode)mode=c.defaultMode;
   if(NOGRP()){mode='folder';document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.m!=='folder')b.style.display='none'})}
